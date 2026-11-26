@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Les règles · Go pour joueurs d'échecs</title>
-  <meta name="description" content="Le jeu de go expliqué en 10 minutes aux joueurs d'échecs : les règles, ce qui change, où jouer.">
+  <meta name="description" content="Le jeu de go expliqué en 10 minutes aux joueurs d'échecs : les règles, ce qui change, où jouer.">
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
@@ -42,12 +42,12 @@
 
     <section class="regle">
       <h2>2. Les libertés</h2>
-      <p>Les <strong>libertés</strong> d'une pierre sont les intersections vides juste à côté d'elle : en haut, en bas, à gauche et à droite, jamais en diagonale.</p>
+      <p>Les <strong>libertés</strong> d'une pierre sont les intersections vides juste à côté d'elle : en haut, en bas, à gauche et à droite, jamais en diagonale.</p>
       <figure class="schema">
-        <img src="img/libertes.svg" alt="Plateau de 9 sur 9 avec trois pierres noires. Les libertés de chacune sont marquées par un point orange : quatre pour la pierre du centre, trois pour celle du bord, deux pour celle du coin." width="380" height="380">
-        <figcaption>Au centre, une pierre a 4 libertés ; au bord, 3 ; dans le coin, seulement 2.</figcaption>
+        <img src="img/libertes.svg" alt="Plateau de 9 sur 9 avec trois pierres noires. Les libertés de chacune sont marquées par un point orange : quatre pour la pierre du centre, trois pour celle du bord, deux pour celle du coin." width="380" height="380">
+        <figcaption>Au centre, une pierre a 4 libertés ; au bord, 3 ; dans le coin, seulement 2.</figcaption>
       </figure>
-      <p>Des pierres de même couleur qui se touchent forment une <strong>chaîne</strong> : elles partagent leurs libertés et vivent ou meurent ensemble.</p>
+      <p>Des pierres de même couleur qui se touchent forment une <strong>chaîne</strong> : elles partagent leurs libertés et vivent ou meurent ensemble.</p>
     </section>
 
     <section class="regle">
@@ -55,13 +55,13 @@
       <p>Quand une pierre ou une chaîne n'a <strong>plus aucune liberté</strong>, elle est retirée du plateau. L'adversaire la garde comme prisonnier.</p>
       <figure class="schema">
         <img src="img/capture.svg" alt="Une pierre blanche entourée de trois pierres noires. Son unique liberté restante, en dessous, est entourée d'un cercle orange." width="300" height="300">
-        <figcaption>La pierre blanche n'a plus qu'une liberté, entourée en orange : elle est en <strong>atari</strong>. Si Noir joue là, il la capture.</figcaption>
+        <figcaption>La pierre blanche n'a plus qu'une liberté, entourée en orange : elle est en <strong>atari</strong>. Si Noir joue là, il la capture.</figcaption>
       </figure>
-      <p>Être en atari, c'est un peu comme être en échec : il faut réagir tout de suite. On n'a pas le droit de poser une pierre là où elle n'aurait aucune liberté, sauf si ce coup capture des pierres adverses.</p>
+      <p>Être en atari, c'est un peu comme être en échec : il faut réagir tout de suite. On n'a pas le droit de poser une pierre là où elle n'aurait aucune liberté, sauf si ce coup capture des pierres adverses.</p>
     </section>
 
     <section class="exercice" aria-labelledby="titre-exercice">
-      <h2 id="titre-exercice">À vous : capturez !</h2>
+      <h2 id="titre-exercice">À vous : capturez !</h2>
       <p id="consigne-exercice">Activez JavaScript pour faire l'exercice.</p>
       <div id="plateau" class="plateau"></div>
       <p id="message-exercice" class="message" aria-live="polite"></p>
@@ -70,25 +70,25 @@
 
     <section class="regle">
       <h2>4. Le ko</h2>
-      <p>Parfois, une capture pourrait être reprise aussitôt, puis reprise encore, à l'infini. Pour l'éviter, la règle du <strong>ko</strong> interdit de reprendre immédiatement : il faut d'abord jouer ailleurs.</p>
+      <p>Parfois, une capture pourrait être reprise aussitôt, puis reprise encore, à l'infini. Pour l'éviter, la règle du <strong>ko</strong> interdit de reprendre immédiatement : il faut d'abord jouer ailleurs.</p>
       <figure class="schema">
-        <img src="img/ko.svg" alt="Situation de ko : une pierre noire marquée d'un triangle vient de capturer une pierre blanche. Le point où se trouvait la pierre blanche est marqué d'une croix orange." width="260" height="260">
+        <img src="img/ko.svg" alt="Situation de ko : une pierre noire marquée d'un triangle vient de capturer une pierre blanche. Le point où se trouvait la pierre blanche est marqué d'une croix orange." width="260" height="260">
         <figcaption>Noir vient de capturer en jouant la pierre marquée d'un triangle. Blanc n'a pas le droit de reprendre tout de suite à la croix.</figcaption>
       </figure>
-      <p>C'est l'idée de la répétition aux échecs : empêcher qu'une partie tourne en rond.</p>
+      <p>C'est l'idée de la répétition aux échecs : empêcher qu'une partie tourne en rond.</p>
     </section>
 
     <section class="regle">
       <h2>5. La fin et le décompte</h2>
       <p>La partie se termine quand les deux joueurs passent l'un après l'autre. Chacun compte alors son <strong>territoire</strong>, les intersections vides qu'il entoure, et ajoute ses prisonniers.</p>
       <figure class="schema">
-        <img src="img/territoire.svg" alt="Partie terminée sur 9 sur 9 : un mur de pierres noires à gauche, un mur de pierres blanches à droite. Les intersections vides de chaque camp sont marquées d'un petit carré noir ou blanc." width="380" height="380">
-        <figcaption>Noir entoure 36 intersections. Blanc en entoure 24, plus 6,5 points de komi : 30,5. Noir gagne de 5,5 points.</figcaption>
+        <img src="img/territoire.svg" alt="Partie terminée sur 9 sur 9 : un mur de pierres noires à gauche, un mur de pierres blanches à droite. Les intersections vides de chaque camp sont marquées d'un petit carré noir ou blanc." width="380" height="380">
+        <figcaption>Noir entoure 36 intersections. Blanc en entoure 24, plus 6,5 points de komi : 30,5. Noir gagne de 5,5 points.</figcaption>
       </figure>
-      <p>Blanc reçoit des points de compensation, le <strong>komi</strong> (souvent 6,5), parce que Noir a l'avantage de jouer en premier. Grâce au demi-point, il n'y a pas de partie nulle.</p>
+      <p>Blanc reçoit des points de compensation, le <strong>komi</strong> (souvent 6,5), parce que Noir a l'avantage de jouer en premier. Grâce au demi‑point, il n'y a pas de partie nulle.</p>
     </section>
 
-    <p class="suite"><a href="echecs.html">Suite : des échecs au go →</a></p>
+    <p class="suite"><a href="echecs.html">Suite : des échecs au go →</a></p>
   </main>
 
   <footer>

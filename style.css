@@ -174,7 +174,7 @@ nav a[aria-current="page"] {
 main {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 1rem 1.5rem 3rem;
+  padding: 2rem 1.5rem 3rem;
 }
 
 .texte {
@@ -184,7 +184,7 @@ main {
 .chapeau {
   font-size: 1.25rem;
   color: var(--texte-doux);
-  max-width: 34ch;
+  max-width: 60ch;
   margin: 0 0 1.6rem;
 }
 
@@ -204,6 +204,10 @@ main {
   gap: 2.5rem;
   align-items: center;
   padding: 2rem 0 1rem;
+}
+
+.hero .chapeau {
+  max-width: 34ch;
 }
 
 .hero figure {
@@ -290,7 +294,13 @@ figcaption {
   margin: 1.5rem 0;
 }
 
-/* Tableau de comparaison */
+/* Tableau de comparaison, avec son titre aligné à gauche */
+caption {
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: 0.5rem;
+}
+
 table {
   border-collapse: collapse;
   width: 100%;

@@ -73,7 +73,7 @@ function afficherProbleme() {
   boutonSuivant.hidden = true;
   consigne.textContent = anglais
     ? `Problem ${numero + 1} of ${problemes.length}: where should Black play to capture?`
-    : `Problème ${numero + 1} sur ${problemes.length} : où Noir doit-il jouer pour capturer ?`;
+    : `Problème ${numero + 1} sur ${problemes.length} : où Noir doit-il jouer pour capturer ?`;
 
   for (let y = 0; y < 5; y++) {
     for (let x = 0; x < 5; x++) {
@@ -118,15 +118,15 @@ function jouer(bouton, x, y) {
       intersection.disabled = true;
     }
     if (numero < problemes.length - 1) {
-      message.textContent = anglais ? "Captured! The white stones had no liberty left." : "Capturé ! Les pierres blanches n'avaient plus aucune liberté.";
+      message.textContent = anglais ? "Captured! The white stones had no liberty left." : "Capturé ! Les pierres blanches n'avaient plus aucune liberté.";
       boutonSuivant.hidden = false;
     } else {
-      message.textContent = anglais ? "Well done, you solved all three problems!" : "Bravo, vous avez résolu les trois problèmes !";
+      message.textContent = anglais ? "Well done, you solved all three problems!" : "Bravo, vous avez résolu les trois problèmes !";
     }
   } else {
     message.textContent = anglais
       ? "Not there: count the empty points next to the white stones."
-      : "Pas ici : comptez les intersections vides qui touchent les pierres blanches.";
+      : "Pas ici : comptez les intersections vides qui touchent les pierres blanches.";
   }
 }
 
@@ -164,7 +164,7 @@ for (const question of questions) {
       if (repondues === questions.length) {
         score.textContent = anglais
           ? `Your score: ${justes} out of ${questions.length}.`
-          : `Votre score : ${justes} sur ${questions.length}.`;
+          : `Votre score : ${justes} sur ${questions.length}.`;
       }
     });
   }
