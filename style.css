@@ -1,0 +1,519 @@
+/* La feuille de style unique du site « Go pour joueurs d'échecs ».
+   Les couleurs sont rangées dans des variables : le mode sombre ne fait que les changer. */
+
+:root {
+  --fond: #f7f5ef;
+  --surface: #ffffff;
+  --texte: #1b1b1b;
+  --texte-doux: #4f4b44;
+  --bordure: #e0dccf;
+  --accent: #b8431f;        /* orange foncé : contraste suffisant sur fond clair */
+  --accent-texte: #ffffff;
+  --vert: #1a7468;
+  --bois: #e2b76a;
+  --ligne: #4a3a1c;
+  --juste: #e3f2ee;
+  --faux: #fbe9e3;
+}
+
+body.sombre {
+  --fond: #16181a;
+  --surface: #212427;
+  --texte: #ecebe7;
+  --texte-doux: #b9b5ab;
+  --bordure: #3a3e42;
+  --accent: #f08a62;
+  --accent-texte: #16181a;
+  --vert: #5cc3b3;
+  --juste: #1f3a35;
+  --faux: #45281f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ---------------------------------------------------------------- Base */
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 2.6rem;
+  margin: 0 0 0.6rem;
+}
+
+h2 {
+  font-size: 1.6rem;
+  margin: 2.5rem 0 0.8rem;
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin: 0 0 0.4rem;
+}
+
+a {
+  color: var(--vert);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Le contour bien visible quand on navigue au clavier (touche Tab) */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Lien « Aller au contenu » : invisible, sauf quand on y arrive avec Tab */
+.evitement {
+  position: absolute;
+  left: -999px;
+  top: 0.5rem;
+  background: var(--surface);
+  padding: 0.5rem 1rem;
+  z-index: 10;
+}
+
+.evitement:focus {
+  left: 0.5rem;
+}
+
+/* ---------------------------------------------------------------- En-tête et menu */
+
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--bordure);
+}
+
+.barre {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--texte);
+  text-decoration: none;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a {
+  color: var(--texte);
+  text-decoration: none;
+  padding-bottom: 0.2rem;
+}
+
+nav a:hover {
+  color: var(--vert);
+}
+
+/* La page en cours est surlignée : le visiteur sait toujours où il est */
+nav a[aria-current="page"] {
+  color: var(--vert);
+  font-weight: 700;
+  border-bottom: 3px solid var(--vert);
+}
+
+.outils {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.outils button {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--bordure);
+  border-radius: 999px;
+  background: var(--fond);
+  color: var(--texte);
+  cursor: pointer;
+}
+
+.langue {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* ---------------------------------------------------------------- Contenu */
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 3rem;
+}
+
+.texte {
+  max-width: 70ch;
+}
+
+.chapeau {
+  font-size: 1.25rem;
+  color: var(--texte-doux);
+  max-width: 34ch;
+  margin: 0 0 1.6rem;
+}
+
+.surtitre {
+  margin: 0 0 0.4rem;
+  font-weight: 700;
+  color: var(--vert);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.85rem;
+}
+
+/* Accueil : texte à gauche, plateau à droite */
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  padding: 2rem 0 1rem;
+}
+
+.hero figure {
+  margin: 0;
+  justify-self: center;
+}
+
+/* Le seul bouton principal de la page */
+.bouton-principal {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--accent-texte);
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+.bouton-principal:hover {
+  filter: brightness(1.08);
+}
+
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.carte {
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+  padding: 1.2rem 1.3rem;
+}
+
+.carte p {
+  margin: 0;
+  color: var(--texte-doux);
+}
+
+/* Le message de la fausse preuve sociale : voir la page Crédits */
+.preuve {
+  display: inline-block;
+  margin: 0.5rem 0 0;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: var(--faux);
+  font-size: 0.95rem;
+}
+
+/* Images avec leur légende juste en dessous */
+figure.schema {
+  margin: 1.2rem 0;
+  max-width: 420px;
+}
+
+figcaption {
+  font-size: 0.95rem;
+  color: var(--texte-doux);
+  margin-top: 0.4rem;
+}
+
+/* Une règle = un bloc numéroté */
+.regle {
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+  padding: 0.4rem 1.6rem 1.2rem;
+  margin: 1.5rem 0;
+}
+
+.regle h2 {
+  margin-top: 1rem;
+}
+
+.encadre {
+  border-left: 5px solid var(--vert);
+  background: var(--surface);
+  padding: 0.8rem 1.2rem;
+  margin: 1.5rem 0;
+}
+
+/* Tableau de comparaison */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 800px;
+  background: var(--surface);
+}
+
+th, td {
+  text-align: left;
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--bordure);
+  vertical-align: top;
+}
+
+thead th {
+  background: var(--texte);
+  color: var(--fond);
+}
+
+tbody th {
+  font-weight: 700;
+}
+
+/* Lexique */
+dl {
+  max-width: 70ch;
+}
+
+dt {
+  font-weight: 700;
+  margin-top: 0.8rem;
+}
+
+dd {
+  margin: 0.1rem 0 0 1.2rem;
+  color: var(--texte-doux);
+}
+
+/* Vidéo YouTube : prend toute la largeur, au format 16:9 */
+.video {
+  max-width: 800px;
+  margin: 1.2rem 0;
+}
+
+.video iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 12px;
+}
+
+.suite {
+  margin-top: 2.5rem;
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------------- Exercice : le petit plateau */
+
+.exercice {
+  background: var(--surface);
+  border: 2px solid var(--vert);
+  border-radius: 12px;
+  padding: 1rem 1.6rem 1.4rem;
+  margin: 2rem 0;
+}
+
+.plateau {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  width: min(100%, 320px);
+  aspect-ratio: 1;
+  background: var(--bois);
+  border-radius: 10px;
+  padding: 8px;
+  margin: 1rem 0;
+}
+
+/* Chaque intersection est un bouton : on peut aussi jouer au clavier */
+.intersection {
+  position: relative;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Les deux lignes qui se croisent au centre de chaque bouton */
+.intersection::before,
+.intersection::after {
+  content: "";
+  position: absolute;
+  background: var(--ligne);
+}
+
+.intersection::before {
+  left: 0;
+  right: 0;
+  top: calc(50% - 1px);
+  height: 2px;
+}
+
+.intersection::after {
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 1px);
+  width: 2px;
+}
+
+/* Au bord, la ligne s'arrête à l'intersection */
+.intersection.bord-gauche::before { left: 50%; }
+.intersection.bord-droit::before { right: 50%; }
+.intersection.bord-haut::after { top: 50%; }
+.intersection.bord-bas::after { bottom: 50%; }
+
+.intersection:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+}
+
+.pierre {
+  position: absolute;
+  inset: 7%;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.pierre.noire {
+  background: radial-gradient(circle at 35% 35%, #666, #111);
+}
+
+.pierre.blanche {
+  background: radial-gradient(circle at 35% 35%, #fff, #cfcfcf);
+  box-shadow: inset 0 0 0 1px #777;
+}
+
+.message {
+  font-weight: 700;
+  min-height: 1.6em;
+}
+
+.exercice button.action,
+.question button {
+  font: inherit;
+  padding: 0.45rem 1.1rem;
+  border-radius: 8px;
+  border: 1px solid var(--bordure);
+  background: var(--fond);
+  color: var(--texte);
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------------- Quiz */
+
+.question {
+  background: var(--surface);
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+  padding: 0.8rem 1.3rem 1rem;
+  margin: 1rem 0;
+  max-width: 70ch;
+}
+
+.question p {
+  margin: 0.3rem 0 0.7rem;
+}
+
+.question button.juste {
+  background: var(--juste);
+  border-color: var(--vert);
+  font-weight: 700;
+}
+
+.question button.faux {
+  background: var(--faux);
+  border-color: var(--accent);
+  text-decoration: line-through;
+}
+
+.question .explication {
+  color: var(--texte-doux);
+  margin-top: 0.7rem;
+}
+
+.score {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* ---------------------------------------------------------------- Pied de page */
+
+footer {
+  border-top: 1px solid var(--bordure);
+  background: var(--surface);
+  color: var(--texte-doux);
+  font-size: 0.95rem;
+}
+
+footer .barre {
+  justify-content: space-between;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------- Téléphone */
+
+@media (max-width: 760px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  .hero,
+  .cartes {
+    grid-template-columns: 1fr;
+  }
+
+  .outils {
+    margin-left: 0;
+  }
+
+  th, td {
+    padding: 0.5rem;
+    font-size: 0.95rem;
+  }
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Credits and sources · Go for chess players</title>
+  <meta name="description" content="The game of go explained in 10 minutes to chess players: the rules, what changes, where to play.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="evitement" href="#contenu">Skip to content</a>
+
+  <header>
+    <div class="barre">
+      <a class="logo" href="index-en.html"><img src="img/logo.svg" alt="" width="34" height="34">Go for chess players</a>
+      <nav aria-label="Main menu">
+        <ul>
+        <li><a href="index-en.html">Home</a></li>
+        <li><a href="regles-en.html">The rules</a></li>
+        <li><a href="echecs-en.html">From chess to go</a></li>
+        <li><a href="jouer-en.html">Play</a></li>
+        </ul>
+      </nav>
+      <div class="outils">
+        <button id="bouton-theme" type="button" aria-pressed="false">Dark mode</button>
+        <a class="langue" href="credits.html" lang="fr" hreflang="fr" title="Version française">FR</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <h1>Credits and sources</h1>
+    <p class="chapeau">Where the facts, images and video on this site come from, and how it meets the project requirements.</p>
+
+    <section class="texte">
+      <h2>Sources of the facts</h2>
+      <ul>
+        <li><a href="https://fr.wikipedia.org/wiki/Go_(jeu)">Go (jeu)</a>, French Wikipedia: origin of the game and rules.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Go_and_mathematics">Go and mathematics</a>, Wikipedia: number of possible positions (about 2 × 10<sup>170</sup>, computed in 2016) compared with the roughly 10<sup>80</sup> atoms in the observable universe.</li>
+        <li><a href="https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol">AlphaGo versus Lee Sedol</a>, Wikipedia: the March 2016 match and move 37 of the second game.</li>
+        <li><a href="https://en.wikipedia.org/wiki/Go_organisations">Go organisations</a>, Wikipedia: the Swiss Go Association.</li>
+        <li><a href="https://online-go.com">Online Go Server</a>: online playing site mentioned on the Play page.</li>
+      </ul>
+    </section>
+
+    <section class="texte">
+      <h2>Images, video and fonts</h2>
+      <ul>
+        <li><strong>Images</strong>: all boards are diagrams drawn for this site, in SVG format (folder <code>img</code>). They are free to use.</li>
+        <li><strong>Video</strong>: "AlphaGo" by Greg Kohs (2017), published by DeepMind on YouTube and embedded with the <code>youtube-nocookie.com</code> address.</li>
+        <li><strong>Fonts</strong>: the fonts already installed on the visitor's computer. No font is downloaded.</li>
+      </ul>
+    </section>
+
+    <section class="texte">
+      <h2>The deliberate dark pattern: fake social proof</h2>
+      <p>On the home page, the message "23 chess players are discovering go right now" is <strong>made up</strong>. The number is picked at random by <code>script.js</code> and changes every 7 seconds. This site does not count its visitors.</p>
+      <p>Messages like this make you believe that many people are doing the same thing as you, to reassure you and push you to carry on. It is <strong>fake social proof</strong>, one of the traps seen in the user experience lesson.</p>
+    </section>
+
+    <section class="texte">
+      <h2>Artificial intelligence</h2>
+      <p>This example site was made with the help of an AI (Claude, by Anthropic) for the code and diagrams. The content was reviewed and checked by the teacher.</p>
+    </section>
+
+    <section>
+      <h2>The requirements, point by point</h2>
+      <table>
+        <thead>
+          <tr><th scope="col">Requirement</th><th scope="col">Where to find it</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">At least 3 pages, a shared menu</th><td>Home, The rules, From chess to go, Play, and this page</td></tr>
+          <tr><th scope="row">header, nav, main, footer</th><td>On every page</td></tr>
+          <tr><th scope="row">English version</th><td>FR link at the top of every page (files <code>…-en.html</code>)</td></tr>
+          <tr><th scope="row">4 images with a useful alt</th><td>Home (1) and The rules (4)</td></tr>
+          <tr><th scope="row">An embedded video</th><td>Play page</td></tr>
+          <tr><th scope="row">Sources</th><td>This page</td></tr>
+          <tr><th scope="row">A single style.css</th><td>Rules on tags (<code>h1</code>, <code>table</code>…) and on classes (<code>.carte</code>, <code>.regle</code>…)</td></tr>
+          <tr><th scope="row">Readable on a phone</th><td><code>viewport</code> tag and an <code>@media</code> rule at the end of <code>style.css</code></td></tr>
+          <tr><th scope="row">2 JavaScript interactions</th><td>Dark mode (all pages), capture exercise (The rules), quiz (From chess to go)</td></tr>
+          <tr><th scope="row">Keyboard navigation</th><td>Every clickable element is a link or a button; "Skip to content" link</td></tr>
+          <tr><th scope="row">A single dark pattern</th><td>The fake social proof on the home page, explained above</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <div class="barre">
+      <p>Example site for the web project of class 3MOCINF1 · Alexandre Majchrzak · 2026</p>
+      <p><a href="credits-en.html">Credits and sources</a></p>
+    </div>
+  </footer>
+</body>
+</html>

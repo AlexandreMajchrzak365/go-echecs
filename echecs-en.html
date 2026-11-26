@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>From chess to go · Go for chess players</title>
+  <meta name="description" content="The game of go explained in 10 minutes to chess players: the rules, what changes, where to play.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="evitement" href="#contenu">Skip to content</a>
+
+  <header>
+    <div class="barre">
+      <a class="logo" href="index-en.html"><img src="img/logo.svg" alt="" width="34" height="34">Go for chess players</a>
+      <nav aria-label="Main menu">
+        <ul>
+        <li><a href="index-en.html">Home</a></li>
+        <li><a href="regles-en.html">The rules</a></li>
+        <li><a href="echecs-en.html" aria-current="page">From chess to go</a></li>
+        <li><a href="jouer-en.html">Play</a></li>
+        </ul>
+      </nav>
+      <div class="outils">
+        <button id="bouton-theme" type="button" aria-pressed="false">Dark mode</button>
+        <a class="langue" href="echecs.html" lang="fr" hreflang="fr" title="Version française">FR</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <h1>From chess to go</h1>
+    <p class="chapeau">Your chess experience is not wasted: calculation and tactical sense come with you. What changes is the goal, and the way you see the board.</p>
+
+    <section>
+      <h2>The two games side by side</h2>
+      <table>
+        <caption class="texte">Comparison of the basic rules</caption>
+        <thead>
+          <tr><th scope="col"></th><th scope="col">Chess</th><th scope="col">Go</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Board</th><td>8 × 8 squares</td><td>19 × 19 intersections (9 × 9 to start)</td></tr>
+          <tr><th scope="row">Pieces</th><td>6 kinds, 16 per player</td><td>A single kind, as many as needed</td></tr>
+          <tr><th scope="row">At the start</th><td>All pieces are in place</td><td>The board is empty</td></tr>
+          <tr><th scope="row">A move</th><td>Moving a piece</td><td>Placing a stone, which never moves</td></tr>
+          <tr><th scope="row">Who starts</th><td>White</td><td>Black</td></tr>
+          <tr><th scope="row">Goal</th><td>Checkmate the king</td><td>Surround the most territory</td></tr>
+          <tr><th scope="row">Draws</th><td>Common</td><td>Impossible with a half-point komi</td></tr>
+          <tr><th scope="row">Players of different levels</th><td>One-sided game</td><td>Handicap stones keep the game close</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="texte">
+      <h2>What you keep</h2>
+      <ul>
+        <li><strong>Calculating variations</strong>: in go, it is called "reading". Knowing whether a chain can be captured means calculating a few moves ahead.</li>
+        <li><strong>Opening theory</strong>: <em>joseki</em> are known sequences of moves in the corners, like your openings.</li>
+        <li><strong>Problems</strong>: <em>tsumego</em> are solved like chess problems, and train your reading.</li>
+        <li><strong>Announcing the threat</strong>: "atari" is said like "check", when a stone is about to be captured.</li>
+      </ul>
+    </section>
+
+    <section class="texte">
+      <h2>What you have to unlearn</h2>
+      <ul>
+        <li><strong>Capturing everything</strong>: you win on points. Taking stones only helps if it gains territory.</li>
+        <li><strong>Fearing the loss of a stone</strong>: sacrificing one or two stones to win elsewhere is normal.</li>
+        <li><strong>Thinking about a single battle</strong>: several fights go on at the same time, in all four corners of the board.</li>
+      </ul>
+    </section>
+
+    <section class="texte">
+      <h2>A short glossary</h2>
+      <dl>
+        <dt>Goban</dt><dd>The game board.</dd>
+        <dt>Liberty</dt><dd>An empty intersection touching a stone.</dd>
+        <dt>Atari</dt><dd>A stone or chain that has only one liberty left.</dd>
+        <dt>Ko</dt><dd>A position where a capture could be retaken at once, which is forbidden.</dd>
+        <dt>Komi</dt><dd>Points given to White to make up for Black's first move.</dd>
+        <dt>Joseki</dt><dd>A known sequence of moves played in a corner early in the game.</dd>
+        <dt>Tsumego</dt><dd>A go problem: finding how to capture or save a group.</dd>
+        <dt>Kyu and dan</dt><dd>The levels, like the Elo rating: you progress from 30 kyu to 1 kyu, then from 1 dan to 9 dan.</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Your turn: true or false?</h2>
+
+      <div class="question" data-reponse="faux">
+        <p>1. In go, as in chess, you move your pieces around the board.</p>
+        <button type="button" data-choix="vrai">True</button>
+        <button type="button" data-choix="faux">False</button>
+        <p class="explication" hidden>False: a stone never moves once placed, unless it is captured.</p>
+      </div>
+
+      <div class="question" data-reponse="vrai">
+        <p>2. In go, Black plays the first move.</p>
+        <button type="button" data-choix="vrai">True</button>
+        <button type="button" data-choix="faux">False</button>
+        <p class="explication" hidden>True: it is the opposite of chess, where White starts.</p>
+      </div>
+
+      <div class="question" data-reponse="faux">
+        <p>3. A game of go often ends in a draw.</p>
+        <button type="button" data-choix="vrai">True</button>
+        <button type="button" data-choix="faux">False</button>
+        <p class="explication" hidden>False: komi includes a half point, so both scores can never be equal.</p>
+      </div>
+
+      <div class="question" data-reponse="vrai">
+        <p>4. A beginner can have a close game against a much stronger player.</p>
+        <button type="button" data-choix="vrai">True</button>
+        <button type="button" data-choix="faux">False</button>
+        <p class="explication" hidden>True: thanks to handicap stones placed at the start, the weaker player begins with a lead.</p>
+      </div>
+
+      <p id="score" class="score" aria-live="polite"></p>
+    </section>
+
+    <p class="suite"><a href="jouer-en.html">Next: play your first game →</a></p>
+  </main>
+
+  <footer>
+    <div class="barre">
+      <p>Example site for the web project of class 3MOCINF1 · Alexandre Majchrzak · 2026</p>
+      <p><a href="credits-en.html">Credits and sources</a></p>
+    </div>
+  </footer>
+</body>
+</html>

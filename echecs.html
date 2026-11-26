@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Des échecs au go · Go pour joueurs d'échecs</title>
+  <meta name="description" content="Le jeu de go expliqué en 10 minutes aux joueurs d'échecs : les règles, ce qui change, où jouer.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header>
+    <div class="barre">
+      <a class="logo" href="index.html"><img src="img/logo.svg" alt="" width="34" height="34">Go pour joueurs d'échecs</a>
+      <nav aria-label="Menu principal">
+        <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="regles.html">Les règles</a></li>
+        <li><a href="echecs.html" aria-current="page">Des échecs au go</a></li>
+        <li><a href="jouer.html">Jouer</a></li>
+        </ul>
+      </nav>
+      <div class="outils">
+        <button id="bouton-theme" type="button" aria-pressed="false">Mode sombre</button>
+        <a class="langue" href="echecs-en.html" lang="en" hreflang="en" title="English version">EN</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <h1>Des échecs au go</h1>
+    <p class="chapeau">Votre expérience des échecs n'est pas perdue : le calcul et le sens tactique vous suivent. Ce qui change, c'est le but, et la façon de voir le plateau.</p>
+
+    <section>
+      <h2>Les deux jeux côte à côte</h2>
+      <table>
+        <caption class="texte">Comparaison des règles de base</caption>
+        <thead>
+          <tr><th scope="col"></th><th scope="col">Échecs</th><th scope="col">Go</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Plateau</th><td>8 × 8 cases</td><td>19 × 19 intersections (9 × 9 pour débuter)</td></tr>
+          <tr><th scope="row">Pièces</th><td>6 sortes, 16 par joueur</td><td>Une seule sorte, autant qu'il en faut</td></tr>
+          <tr><th scope="row">Au départ</th><td>Toutes les pièces sont en place</td><td>Le plateau est vide</td></tr>
+          <tr><th scope="row">Un coup</th><td>Déplacer une pièce</td><td>Poser une pierre, qui ne bouge plus</td></tr>
+          <tr><th scope="row">Qui commence</th><td>Les Blancs</td><td>Noir</td></tr>
+          <tr><th scope="row">But</th><td>Mater le roi</td><td>Entourer le plus de territoire</td></tr>
+          <tr><th scope="row">Partie nulle</th><td>Fréquente</td><td>Impossible avec un komi en demi-point</td></tr>
+          <tr><th scope="row">Joueurs de niveaux différents</th><td>Partie déséquilibrée</td><td>Pierres de handicap : la partie reste serrée</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="texte">
+      <h2>Ce que vous gardez</h2>
+      <ul>
+        <li><strong>Le calcul de variantes</strong> : au go, on dit « lire ». Savoir si une chaîne peut être capturée, c'est calculer quelques coups à l'avance.</li>
+        <li><strong>La théorie d'ouverture</strong> : les <em>joseki</em> sont des suites de coups connues dans les coins, comme vos ouvertures.</li>
+        <li><strong>Les problèmes</strong> : les <em>tsumego</em> se résolvent comme des problèmes d'échecs, et entraînent la lecture.</li>
+        <li><strong>L'annonce de la menace</strong> : « atari » se dit comme « échec », quand une pierre est sur le point d'être capturée.</li>
+      </ul>
+    </section>
+
+    <section class="texte">
+      <h2>Ce qu'il faut désapprendre</h2>
+      <ul>
+        <li><strong>Tout capturer</strong> : on gagne aux points. Prendre des pierres n'est utile que si cela rapporte du territoire.</li>
+        <li><strong>Avoir peur de perdre une pierre</strong> : sacrifier une ou deux pierres pour gagner ailleurs est normal.</li>
+        <li><strong>Penser à une seule bataille</strong> : plusieurs combats se déroulent en même temps, aux quatre coins du plateau.</li>
+      </ul>
+    </section>
+
+    <section class="texte">
+      <h2>Petit lexique</h2>
+      <dl>
+        <dt>Goban</dt><dd>Le plateau de jeu.</dd>
+        <dt>Liberté</dt><dd>Intersection vide qui touche une pierre.</dd>
+        <dt>Atari</dt><dd>Situation d'une pierre ou d'une chaîne qui n'a plus qu'une liberté.</dd>
+        <dt>Ko</dt><dd>Situation où une capture pourrait être reprise aussitôt, ce qui est interdit.</dd>
+        <dt>Komi</dt><dd>Points donnés à Blanc pour compenser le premier coup de Noir.</dd>
+        <dt>Joseki</dt><dd>Suite de coups connue, jouée dans un coin en début de partie.</dd>
+        <dt>Tsumego</dt><dd>Problème de go : trouver comment capturer ou sauver un groupe.</dd>
+        <dt>Kyu et dan</dt><dd>Les niveaux, comme le classement Elo : on progresse de 30 kyu vers 1 kyu, puis de 1 dan vers 9 dan.</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>À vous : vrai ou faux ?</h2>
+
+      <div class="question" data-reponse="faux">
+        <p>1. Au go, comme aux échecs, on déplace ses pièces sur le plateau.</p>
+        <button type="button" data-choix="vrai">Vrai</button>
+        <button type="button" data-choix="faux">Faux</button>
+        <p class="explication" hidden>Faux : une pierre posée ne bouge plus jamais, sauf si elle est capturée.</p>
+      </div>
+
+      <div class="question" data-reponse="vrai">
+        <p>2. Au go, c'est Noir qui joue le premier coup.</p>
+        <button type="button" data-choix="vrai">Vrai</button>
+        <button type="button" data-choix="faux">Faux</button>
+        <p class="explication" hidden>Vrai : c'est l'inverse des échecs, où les Blancs commencent.</p>
+      </div>
+
+      <div class="question" data-reponse="faux">
+        <p>3. Une partie de go se termine souvent par une nulle.</p>
+        <button type="button" data-choix="vrai">Vrai</button>
+        <button type="button" data-choix="faux">Faux</button>
+        <p class="explication" hidden>Faux : le komi compte un demi-point, donc les deux scores ne peuvent pas être égaux.</p>
+      </div>
+
+      <div class="question" data-reponse="vrai">
+        <p>4. Un débutant peut avoir une partie serrée contre un joueur bien plus fort.</p>
+        <button type="button" data-choix="vrai">Vrai</button>
+        <button type="button" data-choix="faux">Faux</button>
+        <p class="explication" hidden>Vrai : grâce aux pierres de handicap posées au départ, le plus faible commence avec de l'avance.</p>
+      </div>
+
+      <p id="score" class="score" aria-live="polite"></p>
+    </section>
+
+    <p class="suite"><a href="jouer.html">Suite : jouer votre première partie →</a></p>
+  </main>
+
+  <footer>
+    <div class="barre">
+      <p>Site d'exemple du projet web de la classe 3MOCINF1 · Alexandre Majchrzak · 2026</p>
+      <p><a href="credits.html">Crédits et sources</a></p>
+    </div>
+  </footer>
+</body>
+</html>

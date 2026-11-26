@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home · Go for chess players</title>
+  <meta name="description" content="The game of go explained in 10 minutes to chess players: the rules, what changes, where to play.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="evitement" href="#contenu">Skip to content</a>
+
+  <header>
+    <div class="barre">
+      <a class="logo" href="index-en.html"><img src="img/logo.svg" alt="" width="34" height="34">Go for chess players</a>
+      <nav aria-label="Main menu">
+        <ul>
+        <li><a href="index-en.html" aria-current="page">Home</a></li>
+        <li><a href="regles-en.html">The rules</a></li>
+        <li><a href="echecs-en.html">From chess to go</a></li>
+        <li><a href="jouer-en.html">Play</a></li>
+        </ul>
+      </nav>
+      <div class="outils">
+        <button id="bouton-theme" type="button" aria-pressed="false">Dark mode</button>
+        <a class="langue" href="index.html" lang="fr" hreflang="fr" title="Version française">FR</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="hero">
+      <div>
+        <p class="surtitre">For people who already play chess</p>
+        <h1>Go in 10 minutes</h1>
+        <p class="chapeau">You can calculate variations and defend a king. Here is what will help you in go, and what changes everything.</p>
+        <a class="bouton-principal" href="regles-en.html">Learn the rules</a>
+        <p class="preuve" id="preuve" hidden></p>
+      </div>
+      <figure>
+        <img src="img/accueil-goban.svg" alt="A small 9 by 9 go board early in a game, with a few black and white stones placed on the intersections" width="360" height="360">
+      </figure>
+    </section>
+
+    <section>
+      <h2>Three differences to start with</h2>
+      <ul class="cartes">
+        <li class="carte">
+          <h3>Only one kind of piece</h3>
+          <p>No queen, no knight: all stones are equal. And once a stone is placed, it never moves again.</p>
+        </li>
+        <li class="carte">
+          <h3>Surround, don't checkmate</h3>
+          <p>There is no king to hunt. You win by surrounding more territory than your opponent.</p>
+        </li>
+        <li class="carte">
+          <h3>Start small</h3>
+          <p>The full board is 19 × 19, but a 9 × 9 board is enough to learn. A game on it takes about 10 minutes.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="texte">
+      <h2>Why go, if you play chess?</h2>
+      <p>Go was born in China more than 2,500 years ago. Its rules fit in five points, yet the number of possible positions on the full board is far greater than the number of atoms in the observable universe.</p>
+      <p>That is why go resisted computers much longer than chess. Deep Blue beat Kasparov in 1997; it took until 2016 for the program AlphaGo to beat the champion Lee Sedol.</p>
+    </section>
+
+    <section class="texte">
+      <h2>The path</h2>
+      <ol>
+        <li><a href="regles-en.html">The rules</a>: the five rules of go, with three problems to solve.</li>
+        <li><a href="echecs-en.html">From chess to go</a>: what is similar, what changes, and a short quiz.</li>
+        <li><a href="jouer-en.html">Play</a>: where to play your first game, and the documentary to watch.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <div class="barre">
+      <p>Example site for the web project of class 3MOCINF1 · Alexandre Majchrzak · 2026</p>
+      <p><a href="credits-en.html">Credits and sources</a></p>
+    </div>
+  </footer>
+</body>
+</html>

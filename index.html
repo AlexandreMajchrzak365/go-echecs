@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accueil · Go pour joueurs d'échecs</title>
+  <meta name="description" content="Le jeu de go expliqué en 10 minutes aux joueurs d'échecs : les règles, ce qui change, où jouer.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header>
+    <div class="barre">
+      <a class="logo" href="index.html"><img src="img/logo.svg" alt="" width="34" height="34">Go pour joueurs d'échecs</a>
+      <nav aria-label="Menu principal">
+        <ul>
+        <li><a href="index.html" aria-current="page">Accueil</a></li>
+        <li><a href="regles.html">Les règles</a></li>
+        <li><a href="echecs.html">Des échecs au go</a></li>
+        <li><a href="jouer.html">Jouer</a></li>
+        </ul>
+      </nav>
+      <div class="outils">
+        <button id="bouton-theme" type="button" aria-pressed="false">Mode sombre</button>
+        <a class="langue" href="index-en.html" lang="en" hreflang="en" title="English version">EN</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="hero">
+      <div>
+        <p class="surtitre">Pour celles et ceux qui jouent déjà aux échecs</p>
+        <h1>Le go en 10 minutes</h1>
+        <p class="chapeau">Vous savez calculer des variantes et défendre un roi. Voici ce qui vous servira au go, et ce qui va tout changer.</p>
+        <a class="bouton-principal" href="regles.html">Apprendre les règles</a>
+        <p class="preuve" id="preuve" hidden></p>
+      </div>
+      <figure>
+        <img src="img/accueil-goban.svg" alt="Un petit plateau de go de 9 sur 9 en début de partie, avec quelques pierres noires et blanches posées sur les intersections" width="360" height="360">
+      </figure>
+    </section>
+
+    <section>
+      <h2>Trois différences pour commencer</h2>
+      <ul class="cartes">
+        <li class="carte">
+          <h3>Une seule sorte de pièce</h3>
+          <p>Ni dame ni cavalier : toutes les pierres se valent. Et une pierre posée ne bouge plus jamais.</p>
+        </li>
+        <li class="carte">
+          <h3>Entourer, pas mater</h3>
+          <p>Il n'y a pas de roi à chasser. On gagne en entourant plus de territoire que l'adversaire.</p>
+        </li>
+        <li class="carte">
+          <h3>Commencer petit</h3>
+          <p>Le grand plateau fait 19 × 19, mais un plateau de 9 × 9 suffit pour apprendre. Une partie y dure environ 10 minutes.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="texte">
+      <h2>Pourquoi le go, quand on joue aux échecs ?</h2>
+      <p>Le go est né en Chine il y a plus de 2500 ans. Ses règles tiennent en cinq points, mais le nombre de positions possibles sur le grand plateau dépasse de très loin le nombre d'atomes de l'univers observable.</p>
+      <p>C'est pour cela que le go a résisté aux ordinateurs bien plus longtemps que les échecs. Deep Blue a battu Kasparov en 1997 ; il a fallu attendre 2016 pour que le programme AlphaGo batte le champion Lee Sedol.</p>
+    </section>
+
+    <section class="texte">
+      <h2>Le parcours</h2>
+      <ol>
+        <li><a href="regles.html">Les règles</a> : les cinq règles du go, avec trois problèmes à résoudre.</li>
+        <li><a href="echecs.html">Des échecs au go</a> : ce qui se ressemble, ce qui change, et un petit quiz.</li>
+        <li><a href="jouer.html">Jouer</a> : où faire votre première partie, et le documentaire à voir.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <div class="barre">
+      <p>Site d'exemple du projet web de la classe 3MOCINF1 · Alexandre Majchrzak · 2026</p>
+      <p><a href="credits.html">Crédits et sources</a></p>
+    </div>
+  </footer>
+</body>
+</html>

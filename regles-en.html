@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The rules · Go for chess players</title>
+  <meta name="description" content="The game of go explained in 10 minutes to chess players: the rules, what changes, where to play.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="evitement" href="#contenu">Skip to content</a>
+
+  <header>
+    <div class="barre">
+      <a class="logo" href="index-en.html"><img src="img/logo.svg" alt="" width="34" height="34">Go for chess players</a>
+      <nav aria-label="Main menu">
+        <ul>
+        <li><a href="index-en.html">Home</a></li>
+        <li><a href="regles-en.html" aria-current="page">The rules</a></li>
+        <li><a href="echecs-en.html">From chess to go</a></li>
+        <li><a href="jouer-en.html">Play</a></li>
+        </ul>
+      </nav>
+      <div class="outils">
+        <button id="bouton-theme" type="button" aria-pressed="false">Dark mode</button>
+        <a class="langue" href="regles.html" lang="fr" hreflang="fr" title="Version française">FR</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <h1>The rules in five points</h1>
+    <p class="chapeau">All of go fits in five rules. The first three are enough for your first game.</p>
+
+    <section class="regle">
+      <h2>1. The board and the stones</h2>
+      <p>Black and White take turns placing a stone of their colour on a <strong>free intersection</strong> of the board, not inside the squares as in chess. <strong>Black plays first.</strong></p>
+      <p>A stone never moves once placed. Instead of playing, you may also pass.</p>
+    </section>
+
+    <section class="regle">
+      <h2>2. Liberties</h2>
+      <p>The <strong>liberties</strong> of a stone are the empty intersections right next to it: above, below, left and right, never diagonally.</p>
+      <figure class="schema">
+        <img src="img/libertes.svg" alt="A 9 by 9 board with three black stones. The liberties of each one are marked with an orange dot: four for the stone in the centre, three for the one on the edge, two for the one in the corner." width="380" height="380">
+        <figcaption>In the centre, a stone has 4 liberties; on the edge, 3; in the corner, only 2.</figcaption>
+      </figure>
+      <p>Stones of the same colour that touch each other form a <strong>chain</strong>: they share their liberties and live or die together.</p>
+    </section>
+
+    <section class="regle">
+      <h2>3. Capture</h2>
+      <p>When a stone or a chain has <strong>no liberties left</strong>, it is removed from the board. The opponent keeps it as a prisoner.</p>
+      <figure class="schema">
+        <img src="img/capture.svg" alt="A white stone surrounded by three black stones. Its only remaining liberty, below it, is circled in orange." width="300" height="300">
+        <figcaption>The white stone has only one liberty left, circled in orange: it is in <strong>atari</strong>. If Black plays there, it is captured.</figcaption>
+      </figure>
+      <p>Being in atari is a bit like being in check: you must react at once. You may not place a stone where it would have no liberties, unless that move captures enemy stones.</p>
+    </section>
+
+    <section class="exercice" aria-labelledby="titre-exercice">
+      <h2 id="titre-exercice">Your turn: capture!</h2>
+      <p id="consigne-exercice">Turn on JavaScript to do the exercise.</p>
+      <div id="plateau" class="plateau"></div>
+      <p id="message-exercice" class="message" aria-live="polite"></p>
+      <button id="probleme-suivant" class="action" type="button" hidden>Next problem</button>
+    </section>
+
+    <section class="regle">
+      <h2>4. Ko</h2>
+      <p>Sometimes a capture could be taken back at once, then taken back again, forever. To prevent this, the <strong>ko</strong> rule forbids recapturing immediately: you must play elsewhere first.</p>
+      <figure class="schema">
+        <img src="img/ko.svg" alt="A ko situation: a black stone marked with a triangle has just captured a white stone. The point where the white stone was is marked with an orange cross." width="260" height="260">
+        <figcaption>Black has just captured with the stone marked by a triangle. White may not recapture at the cross right away.</figcaption>
+      </figure>
+      <p>It is the same idea as repetition in chess: stopping a game from going round in circles.</p>
+    </section>
+
+    <section class="regle">
+      <h2>5. The end and the count</h2>
+      <p>The game ends when both players pass one after the other. Each player then counts their <strong>territory</strong>, the empty intersections they surround, and adds their prisoners.</p>
+      <figure class="schema">
+        <img src="img/territoire.svg" alt="A finished game on 9 by 9: a wall of black stones on the left, a wall of white stones on the right. The empty intersections of each side are marked with a small black or white square." width="380" height="380">
+        <figcaption>Black surrounds 36 intersections. White surrounds 24, plus 6.5 points of komi: 30.5. Black wins by 5.5 points.</figcaption>
+      </figure>
+      <p>White receives compensation points, the <strong>komi</strong> (often 6.5), because Black has the advantage of playing first. Thanks to the half point, there are no draws.</p>
+    </section>
+
+    <p class="suite"><a href="echecs-en.html">Next: from chess to go →</a></p>
+  </main>
+
+  <footer>
+    <div class="barre">
+      <p>Example site for the web project of class 3MOCINF1 · Alexandre Majchrzak · 2026</p>
+      <p><a href="credits-en.html">Credits and sources</a></p>
+    </div>
+  </footer>
+</body>
+</html>
